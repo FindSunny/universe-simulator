@@ -1,0 +1,256 @@
+[
+  {
+    "id": "orion-nebula",
+    "nameZh": "猎户座大星云",
+    "nameEn": "Orion Nebula (M42)",
+    "type": "星云",
+    "image": "assets/photos/deepsky/orion-nebula.jpg",
+    "width": 2400,
+    "height": 2400,
+    "nasaId": "PIA01322",
+    "title": "Chaos at the Heart of Orion",
+    "dateCreated": "2006-11-07T17:50:09Z",
+    "center": "JPL",
+    "descriptionEn": "NASA Spitzer and Hubble Space Telescopes have teamed up to expose the chaos that baby stars are creating 1,500 light-years away in a cosmic cloud called the Orion nebula.",
+    "pageUrl": "https://images.nasa.gov/details/PIA01322",
+    "facts": {
+      "distance": "1,500 light-years",
+      "size": "",
+      "discovered": "Known to many cultures throughout human history"
+    },
+    "introZh": "斯皮策与哈勃联合拍摄的猎户座大星云，距地球约 1,500 光年。新生恒星正在雕刻周围的气体与尘埃。"
+  },
+  {
+    "id": "pillars-of-creation",
+    "nameZh": "创生之柱",
+    "nameEn": "Pillars of Creation (M16)",
+    "type": "星云",
+    "image": "assets/photos/deepsky/pillars-of-creation.jpg",
+    "width": 2400,
+    "height": 2249,
+    "nasaId": "GSFC_20171208_Archive_e000842",
+    "title": "Hubble Goes High Def to Revisit the Iconic 'Pillars of Creation'",
+    "dateCreated": "2017-12-08T00:00:00Z",
+    "center": "GSFC",
+    "descriptionEn": "This NASA Hubble Space Telescope image, taken in near-infrared light, transforms the pillars into eerie, wispy silhouettes, which are seen against a background of myriad stars. The near-infrared light can penetrate much of the gas and dust, revealing stars behind the nebula as well as hidden away inside the pillars. Some of the gas and dust clouds are so dense that even the near-infrared light...",
+    "pageUrl": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000842",
+    "facts": {
+      "distance": "7,000 light-years",
+      "size": "4 to 5 light-years tall",
+      "discovered": ""
+    },
+    "introZh": "哈勃近红外影像。红外光穿透尘埃，把鹰状星云的「创生之柱」拍成半透明剪影，也露出柱内正在形成的恒星。"
+  },
+  {
+    "id": "carina-nebula",
+    "nameZh": "船底座星云",
+    "nameEn": "Carina Nebula (NGC 3324)",
+    "type": "星云",
+    "image": "assets/photos/deepsky/carina-nebula.jpg",
+    "width": 2000,
+    "height": 1158,
+    "nasaId": "carina_nebula",
+    "title": "James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula",
+    "dateCreated": "2022-07-12T11:00:00Z",
+    "center": "STScI (Webb)",
+    "descriptionEn": "What looks much like craggy mountains on a moonlit evening is actually the edge of a nearby, young, star-forming region NGC 3324 in the Carina Nebula. Captured in infrared light by the Near-Infrared Camera (NIRCam) on NASA’s James Webb Space Telescope, this image reveals previously obscured areas of star birth. Called the Cosmic Cliffs, the region is actually the edge of a gigantic, gaseous...",
+    "pageUrl": "https://images.nasa.gov/details/carina_nebula",
+    "facts": {
+      "distance": "7,600 light-years",
+      "size": "",
+      "discovered": "1826 by James Dunlop"
+    },
+    "introZh": "韦布空间望远镜 NIRCam 拍摄的船底座星云「宇宙悬崖」。这里是一处年轻恒星形成区的边缘，紫外线与星风正在侵蚀气体。"
+  },
+  {
+    "id": "crab-nebula",
+    "nameZh": "蟹状星云",
+    "nameEn": "Crab Nebula (M1)",
+    "type": "星云",
+    "image": "assets/photos/deepsky/crab-nebula.jpg",
+    "width": 2400,
+    "height": 2400,
+    "nasaId": "PIA03606",
+    "title": "Most Detailed Image of the Crab Nebula",
+    "dateCreated": "2005-12-01T21:09:21Z",
+    "center": "JPL",
+    "descriptionEn": "The Crab Nebula is one of the most intricately structured and highly dynamical objects ever observed. The new Hubble image of the Crab was assembled from 24 individual exposures taken with the NASA/ESA Hubble Space Telescope",
+    "pageUrl": "https://images.nasa.gov/details/PIA03606",
+    "facts": {
+      "distance": "6,500 light-years",
+      "size": "six light-years wide",
+      "discovered": "1731 by John Bevis"
+    },
+    "introZh": "哈勃用 24 次曝光合成的蟹状星云，是公元 1054 年超新星爆发留下的遗迹，距地球约 6,500 光年。"
+  },
+  {
+    "id": "helix-nebula",
+    "nameZh": "螺旋星云",
+    "nameEn": "Helix Nebula (NGC 7293)",
+    "type": "星云",
+    "image": "assets/photos/deepsky/helix-nebula.jpg",
+    "width": 2400,
+    "height": 2400,
+    "nasaId": "PIA18164",
+    "title": "Iridescent Glory of Nearby Helix Nebula",
+    "dateCreated": "2014-04-04T00:00:00Z",
+    "center": "JPL",
+    "descriptionEn": "This composite picture is a seamless blend of ultra-sharp NASA Hubble Space Telescope (HST) images combined with the wide view of the Mosaic Camera on the National Science Foundation's 0.9-meter telescope at Kitt Peak National Observatory, part of the National Optical Astronomy Observatory, near Tucson, Ariz. Astronomers at the Space Telescope Science Institute assembled these images into a...",
+    "pageUrl": "https://images.nasa.gov/details/PIA18164",
+    "facts": {
+      "distance": "650 light-years",
+      "size": "about half the angular diameter of the full Moon",
+      "discovered": ""
+    },
+    "introZh": "哈勃与基特峰 0.9 米望远镜影像拼接成的螺旋星云，是距离地球最近的 planetary nebula 之一。"
+  },
+  {
+    "id": "andromeda-galaxy",
+    "nameZh": "仙女座星系",
+    "nameEn": "Andromeda Galaxy (M31)",
+    "type": "星系",
+    "image": "assets/photos/deepsky/andromeda-galaxy.jpg",
+    "width": 2400,
+    "height": 1787,
+    "nasaId": "PIA15416",
+    "title": "Andromeda",
+    "dateCreated": "2012-05-16T18:00:01Z",
+    "center": "JPL",
+    "descriptionEn": "Hot stars burn brightly in this new image from NASA Galaxy Evolution Explorer, showing the ultraviolet side of a familiar face. Approximately 2.5 million light-years away, the Andromeda galaxy, or M31, is our Milky Way largest galactic neighbor.",
+    "pageUrl": "https://images.nasa.gov/details/PIA15416",
+    "facts": {
+      "distance": "2.5 million light-years",
+      "size": "about six times the apparent diameter of the full Moon",
+      "discovered": "Visible since antiquity; no known discoverer"
+    },
+    "introZh": "GALEX 紫外望远镜拍摄的仙女座星系。紫外光突出了其中炽热的年轻恒星与正在形成恒星的区域。"
+  },
+  {
+    "id": "sombrero-galaxy",
+    "nameZh": "草帽星系",
+    "nameEn": "Sombrero Galaxy (M104)",
+    "type": "星系",
+    "image": "assets/photos/deepsky/sombrero-galaxy.jpg",
+    "width": 2400,
+    "height": 1345,
+    "nasaId": "PIA15226",
+    "title": "Hubble Spies Spectacular Sombrero",
+    "dateCreated": "2005-05-05T03:41:32Z",
+    "center": "JPL",
+    "descriptionEn": "Lying at the southern edge of the rich Virgo cluster of galaxies, Messier 104, also called the Sombrero galaxy, is one of the most famous objects in the sky in this image from NASA Hubble Space Telescope.",
+    "pageUrl": "https://images.nasa.gov/details/PIA15226",
+    "facts": {
+      "distance": "28 million light-years",
+      "size": "",
+      "discovered": "1781 by Pierre Méchain"
+    },
+    "introZh": "哈勃拍摄的草帽星系，位于室女座星系团南缘，暗色尘埃带横切过明亮的核球。"
+  },
+  {
+    "id": "whirlpool-galaxy",
+    "nameZh": "涡状星系",
+    "nameEn": "Whirlpool Galaxy (M51)",
+    "type": "星系",
+    "image": "assets/photos/deepsky/whirlpool-galaxy.jpg",
+    "width": 1978,
+    "height": 2850,
+    "nasaId": "PIA10200",
+    "title": "A Classic Beauty",
+    "dateCreated": "2007-12-13T17:24:57Z",
+    "center": "JPL",
+    "descriptionEn": "A composite image of M51, also known as the Whirlpool Galaxy, shows the majesty of its structure in a dramatic new way through several of NASA orbiting observatories",
+    "pageUrl": "https://images.nasa.gov/details/PIA10200",
+    "facts": {
+      "distance": "31 million light-years",
+      "size": "",
+      "discovered": "1773 by Charles Messier"
+    },
+    "introZh": "多台 NASA 望远镜数据合成的涡状星系，蓝色与红色分别对应不同波段下的恒星与尘埃结构。"
+  },
+  {
+    "id": "pleiades",
+    "nameZh": "昴星团",
+    "nameEn": "Pleiades (M45)",
+    "type": "星团",
+    "image": "assets/photos/deepsky/pleiades.jpg",
+    "width": 2400,
+    "height": 2400,
+    "nasaId": "PIA09262",
+    "title": "Pink Pleiades",
+    "dateCreated": "2007-04-16T16:19:06Z",
+    "center": "JPL",
+    "descriptionEn": "The Seven Sisters, also known as the Pleiades star cluster, seem to float on a bed of feathers in a new infrared image from NASA Spitzer Space Telescope. Clouds of dust sweep around the stars, swaddling them in a cushiony veil.",
+    "pageUrl": "https://images.nasa.gov/details/PIA09262",
+    "facts": {
+      "distance": "445 light-years",
+      "size": "",
+      "discovered": "Observed since ancient times; no known discoverer"
+    },
+    "introZh": "斯皮策红外望远镜拍摄的昴星团。星光照亮周围尘埃，形成层层包裹的「羽毛状」结构。"
+  },
+  {
+    "id": "m87-black-hole",
+    "nameZh": "M87 与喷流",
+    "nameEn": "M87 / Virgo A",
+    "type": "黑洞所在星系",
+    "image": "assets/photos/deepsky/m87-black-hole.jpg",
+    "width": 2400,
+    "height": 1350,
+    "nasaId": "PIA23122",
+    "title": "Spitzer Captures Messier 87",
+    "dateCreated": "2019-04-25T00:00:00Z",
+    "center": "JPL",
+    "descriptionEn": "This image from NASA's Spitzer Space Telescope shows the elliptical galaxy Messier 87 (M87), the home galaxy of the supermassive black hole recently imaged by the Event Horizon Telescope (EHT). Spitzer's infrared view shows a faint trace of a jet of material spewing to the right of the galaxy - a feature that was previously one key indicator that a supermassive black hole lived at the galaxy's...",
+    "pageUrl": "https://images.nasa.gov/details/PIA23122",
+    "facts": {
+      "distance": "55 million light-years",
+      "size": "",
+      "discovered": "1781 by Charles Messier (host galaxy M87)"
+    },
+    "introZh": "斯皮策红外影像中的 M87 星系，右侧可见相对论喷流的痕迹。人类首张黑洞阴影照片由事件视界望远镜在 2019 年发布，不在 NASA 图库内；这里展示的是黑洞所在的星系。",
+    "noteZh": "斯皮策红外影像中的 M87 星系，右侧可见相对论喷流的痕迹。人类首张黑洞阴影照片由事件视界望远镜在 2019 年发布，不在 NASA 图库内；这里展示的是黑洞所在的星系。"
+  },
+  {
+    "id": "sagittarius-a",
+    "nameZh": "银河系中心",
+    "nameEn": "Galactic Center (Sgr A* region)",
+    "type": "黑洞所在区域",
+    "image": "assets/photos/deepsky/sagittarius-a.jpg",
+    "width": 2400,
+    "height": 1731,
+    "nasaId": "PIA03653",
+    "title": "The Milky Way Center Aglow with Dust",
+    "dateCreated": "2006-01-10T18:41:57Z",
+    "center": "JPL",
+    "descriptionEn": "Our Milky Way is a dusty place. So dusty that we cannot see the center of the galaxy in visible light. Thanks to NASA Spitzer Space Telescope excellent resolution, the dusty features within the galactic center are seen in unprecedented detail.",
+    "pageUrl": "https://images.nasa.gov/details/PIA03653",
+    "facts": {
+      "distance": "26,000 light-years",
+      "size": "4 million times the mass of the Sun",
+      "discovered": ""
+    },
+    "introZh": "斯皮策红外影像中的银河系中心尘埃带，超大质量黑洞人马座 A* 就位于这一区域。它不是黑洞阴影照片。",
+    "noteZh": "斯皮策红外影像中的银河系中心尘埃带，超大质量黑洞人马座 A* 就位于这一区域。它不是黑洞阴影照片。"
+  },
+  {
+    "id": "jupiter-great-red-spot",
+    "nameZh": "木星大红斑",
+    "nameEn": "Jupiter's Great Red Spot",
+    "type": "行星",
+    "image": "assets/photos/deepsky/jupiter-great-red-spot.jpg",
+    "width": 1873,
+    "height": 1371,
+    "nasaId": "PIA21772",
+    "title": "Close-up of Jupiter's Great Red Spot",
+    "dateCreated": "2017-07-12T00:00:00Z",
+    "center": "JPL",
+    "descriptionEn": "This enhanced-color image of Jupiter's Great Red Spot was created by citizen scientist Jason Major using data from the JunoCam imager on NASA's Juno spacecraft. The image was taken on July 10, 2017 at 07:10 p.m. PDT (10:10 p.m. EDT), as the Juno spacecraft performed its 7th close flyby of Jupiter. At the time the image was taken, the spacecraft was about 8,648 miles (13,917 kilometers) from...",
+    "pageUrl": "https://images.nasa.gov/details/PIA21772",
+    "facts": {
+      "distance": "",
+      "size": "large enough to swallow nearly three Earths",
+      "discovered": "1664 by Robert Hooke"
+    },
+    "introZh": "朱诺号 2017 年 7 月第 7 次近木点飞掠时拍摄，经公民科学家处理的增强色影像，距云顶约 13,900 公里。"
+  }
+]

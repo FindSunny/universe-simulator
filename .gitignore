@@ -1,0 +1,15 @@
+# 系统与编辑器
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.log
+
+# 依赖与缓存
+node_modules/
+__pycache__/
+*.pyc
+.cache/
+
+# 本地临时产物
+*.tmp
+*.bak

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>轨道图谱 · 宇宙模拟器</title>
+<meta name="description" content="基于 NASA / ESA 公开数据与真实影像的太阳系与深空模拟器" />
+<link rel="stylesheet" href="./css/style.css?v=5" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%2305080e'/%3E%3Cpath d='M32 4a28 28 0 0 0 0 56z' fill='%23ffc178'/%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%237fd4ff' stroke-opacity='.5'/%3E%3C/svg%3E" />
+</head>
+<body>
+<div id="app">
+  <canvas id="scene"></canvas>
+
+  <div id="boot" class="boot">
+    <div class="boot-mark">◐</div>
+    <div class="boot-title">轨道图谱</div>
+    <div class="boot-sub">ORBITAL ATLAS</div>
+    <div class="boot-bar"><i></i></div>
+    <div class="boot-status">正在装载星体纹理…</div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◐</span>
+      <span class="brand-name">轨道图谱</span>
+      <span class="brand-en">ORBITAL ATLAS</span>
+    </div>
+    <nav class="nav">
+      <button class="nav-btn is-active" data-view="solar">太阳系</button>
+      <button class="nav-btn" data-view="deepsky">深空</button>
+      <button class="nav-btn" data-view="mission">任务<span class="nav-badge">新</span></button>
+      <button class="nav-btn" data-view="sources">资料来源</button>
+    </nav>
+    <div class="topbar-right">
+      <span class="utc" id="utcClock">J2000</span>
+      <button class="icon-btn" id="btnReset" title="重置视角">⟲</button>
+    </div>
+  </header>
+
+  <aside class="browser" id="browser">
+    <div class="browser-head">
+      <div class="browser-title">天体列表</div>
+      <div class="browser-count" id="browserCount"></div>
+    </div>
+    <div class="browser-list" id="browserList"></div>
+    <div class="browser-foot">
+      <div class="legend">
+        <span><i class="dot dot-orbit"></i>轨道按 J2000 根数解算</span>
+        <span><i class="dot dot-size"></i>尺寸与间距经过视觉压缩</span>
+      </div>
+    </div>
+  </aside>
+
+  <aside class="dossier" id="dossier">
+    <div class="dossier-scroll" id="dossierScroll"></div>
+  </aside>
+
+  <div class="timebar">
+    <button class="play" id="btnPlay" title="暂停 / 继续">❚❚</button>
+    <div class="clock">
+      <div class="clock-date" id="clockDate">2026-12-06</div>
+      <div class="clock-sub" id="clockSub">UTC · 儒略日 —</div>
+    </div>
+    <div class="speed">
+      <span class="speed-label">流速</span>
+      <input type="range" id="speedRange" min="0" max="6" step="1" value="4" />
+      <span class="speed-val" id="speedVal">5 天/秒</span>
+    </div>
+    <div class="toggles">
+      <button class="toggle is-on" data-toggle="orbits">轨道</button>
+      <button class="toggle is-on" data-toggle="labels">标签</button>
+      <button class="toggle" data-toggle="trueScale">真实间距</button>
+      <button class="toggle is-on" data-toggle="belts">小行星带</button>
+    </div>
+    <button class="today" id="btnToday">回到今天</button>
+  </div>
+
+  <div class="hint" id="hint">拖拽旋转 · 滚轮缩放 · 点击天体查看档案</div>
+
+  <div class="deepsky hidden" id="deepsky">
+    <div class="deepsky-inner">
+      <div class="deepsky-head">
+        <div>
+          <h1>深空档案</h1>
+          <p>人类用望远镜与探测器留下的真实影像。全部照片来自 NASA 官方图库，未做艺术化重绘。</p>
+        </div>
+        <div class="deepsky-meta" id="deepskyMeta"></div>
+      </div>
+      <div class="deepsky-grid" id="deepskyGrid"></div>
+      <div class="deepsky-foot">距离与尺度为公布测量值 · 图片版权与出处见每张照片详情</div>
+    </div>
+  </div>
+
+  <div class="mission hidden" id="mission">
+    <div class="mission-inner" id="missionInner"></div>
+  </div>
+
+  <div class="modal hidden" id="modal">
+    <div class="modal-backdrop" data-close="1"></div>
+    <div class="modal-box" id="modalBox">
+      <button class="modal-close" data-close="1">✕</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.js",
+    "three/addons/": "./vendor/"
+  }
+}
+</script>
+<script type="module" src="./js/app.js?v=5"></script>
+</body>
+</html>

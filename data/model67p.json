@@ -1,0 +1,28 @@
+{
+  "file": "assets/models/67p.obj",
+  "vertices": 62471,
+  "faces": 124938,
+  "sourceUrl": "http://comsim.esac.esa.int/rossim/SHAPE_MODEL_DRAFTS/SHAP7_8/SPG/cg-dlr_spg-shap7-v1.0_fullres-and-reductions_PLY/cg-dlr_spg-shap7-v1.0_reductions_PLY/cg-dlr_spg-shap7-v1.0_125Kfacets.ply",
+  "license": "ESA/Rosetta/OSIRIS — CC BY-SA 3.0 IGO (ESA Rosetta 影像与形状模型通用条款); PDS 数据集 RO-C-MULTI-5-67P-SHAPE 在美国政府 data.gov 目录中标注为 public domain。使用需署名 ESA/Rosetta/OSIRIS，形状模型由 DLR Berlin（F. Preusker, F. Scholten）制作。",
+  "note": "ESA Rosetta OSIRIS SHAP7 立体摄影测量（SPG）形状模型，DLR Berlin 由 1531 张 OSIRIS/NAC 影像（2014-08-05 至 2016-02-13）重建，此处为官方 125K 面片简化版（原全分辨率约 4400 万面片）。几何自检：体积 18.559 km³、表面积 51.77 km²、等效球半径 1.6424 km，与 ESA 公布值 18.56 km³ / 51.7 km² 一致，可佐证为真实测量形状。坐标系：包围盒中心平移到原点；原始 SHAP7（Cheops 参考系）的 +Z 自转轴已重映射为 three.js 的 +Y（绕 X 轴 -90°，可让模型直接绕 Y 轴自转），1 个场景单位 = 1.6424 km（等效球半径），最长方向 5.07 km。含顶点、三角面与面积加权平滑法线（v/vn/f 一一对应），无 UV、无贴图。同源 GLB 版本见 assets/models/67p.glb（3.0 MB，含 NORMAL）。",
+  "format": "OBJ (v + vn + f, ASCII)",
+  "bytes": 8483530,
+  "normals": true,
+  "upAxis": "Y = spin axis (SHAP7 +Z remapped, X-rot -90deg)",
+  "units": "1 unit = 1.6424 km (equivalent-sphere radius)",
+  "glb": "assets/models/67p.glb",
+  "sourcePage": "http://comsim.esac.esa.int/rossim/SHAPE_MODEL_DRAFTS/SHAP7_8/SPG/",
+  "pdsDataset": "urn:nasa:pds:context_pds3:data_set:data_set.ro-c-multi-5-67p-shape-v1.0",
+  "reference": "Preusker et al. 2017, A&A 607, L1 (doi:10.1051/0004-6361/201731798); Preusker et al. 2015, A&A 583, A33",
+  "texture": null,
+  "dimensionsKm": {
+    "x": 5.0745,
+    "y": 3.3487,
+    "z": 3.7175
+  },
+  "equivalentRadiusKm": 1.6424,
+  "photo": "assets/photos/bodies/comet67p-model.jpg",
+  "photoCredit": "ESA/Rosetta/MPS for OSIRIS Team MPS/UPD/LAM/IAA/SSO/INTA/UPM/DASP/IDA — NASA/JPL Photojournal PIA18641",
+  "photoSourceUrl": "https://images-assets.nasa.gov/image/PIA18641/PIA18641~orig.jpg",
+  "photoLicense": "CC BY-SA 3.0 IGO (ESA/Rosetta/OSIRIS)"
+}
