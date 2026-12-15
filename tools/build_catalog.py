@@ -108,7 +108,7 @@ def build(key, rec):
         "gravityMs2": num(find(bulk, "Surface gravity (mean) (m/s2)", "Gravity (mean, 1 bar) (m/s2)", "Surface gravity (eq.) (m/s2)", "Surface Gravity (mean) (m/s2)")),
         "escapeKms": num(find(bulk, "Escape velocity (km/s)")),
         "rotationHours": num(find(orbital, "Sidereal rotation period (hrs)")),
-        "obliquityDeg": num(find(orbital, "Obliquity to orbit (deg)")),
+        "obliquityDeg": num(find(orbital, "Obliquity to orbit (deg)", "Obliquity to ecliptic (deg.)")),
         "bondAlbedo": num(find(bulk, "Bond albedo")),
         "geometricAlbedo": num(find(bulk, "Geometric albedo")),
         "blackbodyK": num(find(bulk, "Black-body temperature (K)")),

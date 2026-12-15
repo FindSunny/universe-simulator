@@ -10,7 +10,7 @@
       "gravityMs2": 274.0,
       "escapeKms": 617.6,
       "rotationHours": 609.12,
-      "obliquityDeg": null,
+      "obliquityDeg": 7.25,
       "bondAlbedo": null,
       "geometricAlbedo": null,
       "blackbodyK": null,
