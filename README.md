@@ -27,7 +27,14 @@
 **天体档案**
 - 每个天体一页：直径、质量、轨道、自转、重力、任务节点、中文导览。
 - 「真实影像」区展示 NASA 图库中的实拍照片；点开可见 NASA ID、拍摄/发布日期、来源中心以及官方详情页链接。
-- 「把时钟拨到现场」：一键跳到罗塞塔抵达、菲莱着陆、近日点等时刻。
+- **光行时**：每页实时显示「此刻距地球多远、光要走多久」——太阳约 8 分 20 秒，木星约 35–50 分钟，海王星要几小时。你看到的是它们过去的样子。
+- 「把时钟拨到现场」：一键跳到罗塞塔抵达/菲莱着陆/近日点、阿波罗登月、卡西尼入轨、新视野飞掠、天问二号采样等时刻。
+
+**尺度实验室**
+- 从左侧栏底部或太阳档案进入。第一张图把行星按真实直径放在同一比例尺上；第二张图把太阳和行星放在同一比例尺上——地球只有约 5 像素宽。
+- 手机端会自动折行；所有尺寸取自 NASA 公布的平均半径。
+
+![尺度实验室](shots/preview-scale-lab.png)
 
 **深空档案**
 - 12 个真实天体/环境：猎户座大星云、创生之柱、船底座星云、蟹状星云、螺旋星云、仙女座、草帽、涡状、昴星团、M87 区域、银河系中心、木星大红斑。
@@ -58,6 +65,14 @@
 - `?view=deepsky`：深空档案
 - `?view=sources`：资料来源
 - `?noboot=1`：跳过开场（做截图时用）
+
+## 性能与流畅度
+
+- 打开「深空」「任务」或任何弹窗时，3D 场景**停止渲染**，GPU 留给页面滚动与图片解码；回到太阳系自动恢复。
+- 卡片、头像、图片墙使用 720 / 800 像素缩略图，点开弹窗仍加载原图。
+- 去掉了持续重算的背景模糊（backdrop-filter），面板改为纯色深底；滚动容器加 `overscroll-behavior: contain`。
+- 时钟与标签只在文字/位置变化时才写 DOM；暂停且相机没有变化时跳过整帧。
+- 高分屏像素比上限 1.5；连续 90 帧平均低于约 33 fps 时自动降到 1.0，不会反复升降。
 
 ## 还原口径与已知限制
 
@@ -108,6 +123,7 @@ data/deepsky.json     深空影像元数据
 data/model67p.json    67P 形状模型元数据
 assets/textures/      天体表面纹理
 assets/photos/        真实照片（含 missions/tianwen2 天问二号官方影像）
+assets/photos/thumbs/ 卡片与头像用缩略图（原图不变）
 assets/models/        67P SHAP7 模型（glb / obj）
 tools/                抓取与生成脚本
 vendor/               three.js r161 与 loader（本地化）
@@ -118,6 +134,7 @@ vendor/               three.js r161 与 loader（本地化）
 ```bash
 python tools/fetch_facts.py      # 抓取 NASA Fact Sheet 原始页
 python tools/build_catalog.py    # 生成 data/bodies.json
+python tools/make_thumbs.py      # 重新生成缩略图并写入 JSON 的 thumb 字段
 ```
 
 照片与纹理的抓取脚本分别是 `tools/fetch_textures.py`、`tools/fetch_moon_textures.py`、`tools/fetch_body_photos.py`；深空与天体照片由 NASA 图库检索得到，元数据在 `data/*.json` 中可直接查看或替换。`tools/validate_assets.py` 会检查所有被引用的本地文件是否存在。

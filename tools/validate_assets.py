@@ -24,10 +24,14 @@ photos = json.load(open(os.path.join(ROOT, "data/body_photos.json"), encoding="u
 for arr in photos.values():
     for p in arr:
         check(p["file"])
+        if p.get("thumb"):
+            check(p["thumb"])
 
 deep = json.load(open(os.path.join(ROOT, "data/deepsky.json"), encoding="utf-8"))
 for d in deep:
     check(d["image"])
+    if d.get("thumb"):
+        check(d["thumb"])
 
 model = json.load(open(os.path.join(ROOT, "data/model67p.json"), encoding="utf-8"))
 check(model["file"])

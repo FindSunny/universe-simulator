@@ -43,6 +43,10 @@ export const INFO = {
       ["MESSENGER", "2011–2015 年环绕，测绘全表面并发现极区水冰"],
       ["BepiColombo", "欧日联合任务，2018 年发射，计划 2026 年进入水星轨道"],
     ],
+    events: [
+      ["2011-03-18", "MESSENGER 入轨"],
+      ["2015-04-30", "MESSENGER 任务结束"],
+    ],
     links: [
       ["NASA Mercury Fact Sheet", "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html"],
       ["NASA Mercury", "https://science.nasa.gov/mercury/"],
@@ -62,6 +66,10 @@ export const INFO = {
       ["Magellan", "1989 年发射，1990–1994 年雷达测绘"],
       ["Akatsuki", "日本气象卫星，2015 年起从轨道观测云层动力学"],
       ["DAVINCI / VERITAS", "NASA 计划中的大气与地质探测任务"],
+    ],
+    events: [
+      ["1990-08-10", "麦哲伦号入轨"],
+      ["2015-12-07", "拂晓号入轨"],
     ],
     links: [
       ["NASA Venus Fact Sheet", "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html"],
@@ -83,6 +91,11 @@ export const INFO = {
       ["国际空间站", "1998 年起持续载人，最长连续驻留纪录超过 20 年"],
       ["深空气候观测卫星 DSCOVR", "从 L1 点持续拍摄地球全盘"],
     ],
+    events: [
+      ["1972-12-07", "阿波罗 17 号拍下「蓝色弹珠」"],
+      ["1990-02-14", "旅行者 1 号拍下「暗淡蓝点」"],
+      ["1998-11-20", "国际空间站首个舱段发射"],
+    ],
     links: [
       ["NASA Earth Fact Sheet", "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"],
       ["NASA Earth", "https://science.nasa.gov/earth/"],
@@ -103,6 +116,11 @@ export const INFO = {
       ["LRO", "2009 年起环绕，提供本模拟器使用的 LROC 彩色底图"],
       ["嫦娥五号 / 六号", "月球样品采样返回"],
     ],
+    events: [
+      ["1969-07-20", "阿波罗 11 号登月"],
+      ["1972-12-14", "阿波罗 17 号离开月面"],
+      ["2020-12-17", "嫦娥五号返回地球"],
+    ],
     links: [
       ["NASA Moon Fact Sheet", "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"],
       ["NASA Moon", "https://science.nasa.gov/moon/"],
@@ -122,6 +140,11 @@ export const INFO = {
       ["毅力号 + 机智号", "2021 年着陆；机智号完成首次地外动力飞行"],
       ["好奇号", "2012 年着陆盖尔陨石坑，发现古代湖泊沉积"],
       ["天问一号 / 祝融号", "2021 年中国首次火星着陆与巡视"],
+    ],
+    events: [
+      ["2021-02-18", "毅力号着陆"],
+      ["2021-04-19", "机智号首飞"],
+      ["2021-05-15", "祝融号着陆"],
     ],
     links: [
       ["NASA Mars Fact Sheet", "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"],
@@ -144,6 +167,10 @@ export const INFO = {
       ["欧罗巴快船", "2024 年发射，预计 2030 年抵达木星系统"],
       ["JUICE", "ESA 2023 年发射，2031 年抵达，重点探测冰卫星"],
     ],
+    events: [
+      ["1995-12-07", "伽利略号入轨"],
+      ["2016-07-04", "朱诺号入轨"],
+    ],
     links: [
       ["NASA Jupiter Fact Sheet", "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html"],
       ["NASA Jupiter", "https://science.nasa.gov/jupiter/"],
@@ -162,6 +189,11 @@ export const INFO = {
     missions: [
       ["卡西尼—惠更斯", "2004–2017 年环绕；惠更斯 2005 年降落土卫六"],
       ["蜻蜓号 Dragonfly", "NASA 计划 2028 年发射，在土卫六表面飞行探测"],
+    ],
+    events: [
+      ["2004-07-01", "卡西尼号入轨"],
+      ["2005-01-14", "惠更斯号着陆土卫六"],
+      ["2017-09-15", "卡西尼号任务结束"],
     ],
     links: [
       ["NASA Saturn Fact Sheet", "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html"],
@@ -182,6 +214,9 @@ export const INFO = {
       ["旅行者 2 号", "1986 年飞掠，唯一一次近距离观测"],
       ["天王星轨道器与探测器", "美国行星科学十年调查列为旗舰级优先任务，尚未立项"],
     ],
+    events: [
+      ["1986-01-24", "旅行者 2 号飞掠"],
+    ],
     links: [
       ["NASA Uranus Fact Sheet", "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html"],
       ["NASA Uranus", "https://science.nasa.gov/uranus/"],
@@ -199,6 +234,9 @@ export const INFO = {
     ],
     missions: [
       ["旅行者 2 号", "1989 年飞掠，唯一一次近距离观测"],
+    ],
+    events: [
+      ["1989-08-25", "旅行者 2 号飞掠"],
     ],
     links: [
       ["NASA Neptune Fact Sheet", "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html"],
@@ -218,6 +256,9 @@ export const INFO = {
     missions: [
       ["新视野号", "2015-07-14 飞掠，人类唯一的冥王星近距离影像"],
     ],
+    events: [
+      ["2015-07-14", "新视野号飞掠"],
+    ],
     links: [
       ["NASA Pluto Fact Sheet", "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"],
       ["NASA Pluto", "https://science.nasa.gov/dwarf-planets/pluto/"],
@@ -235,6 +276,9 @@ export const INFO = {
     ],
     missions: [
       ["黎明号 Dawn", "2015–2018 年环绕，拍摄全表面并测定重力场"],
+    ],
+    events: [
+      ["2015-03-06", "黎明号入轨"],
     ],
     links: [
       ["NASA Ceres", "https://science.nasa.gov/dwarf-planets/ceres/"],
@@ -459,6 +503,7 @@ export const MISSION_TW2 = {
   images: [
     {
       file: "assets/photos/missions/tianwen2/asteroid-262m.jpg",
+      thumb: "assets/photos/thumbs/missions/asteroid-262m.jpg",
       title: "2016 HO3 抵近影像（262 米）",
       dateCreated: "2026-11-20 10:02:53",
       center: "国家航天局 / CNSA",
@@ -468,6 +513,7 @@ export const MISSION_TW2 = {
     },
     {
       file: "assets/photos/missions/tianwen2/spacecraft-flag.jpg",
+      thumb: "assets/photos/thumbs/missions/spacecraft-flag.jpg",
       title: "小行星与天问二号探测器合影",
       dateCreated: "2026-12-05",
       center: "国家航天局 / 新华社",
@@ -477,6 +523,7 @@ export const MISSION_TW2 = {
     },
     {
       file: "assets/photos/missions/tianwen2/sampling-arm.jpg",
+      thumb: "assets/photos/thumbs/missions/sampling-arm.jpg",
       title: "采样过程监视相机画面",
       dateCreated: "2026-12-05",
       center: "国家航天局 / CNSA",
@@ -486,6 +533,7 @@ export const MISSION_TW2 = {
     },
     {
       file: "assets/photos/missions/tianwen2/approach-20km.jpg",
+      thumb: "assets/photos/thumbs/missions/approach-20km.jpg",
       title: "2026-07-02，20 千米外的 2016 HO3",
       dateCreated: "2026-07-02",
       center: "国家航天局 / 科普时报",

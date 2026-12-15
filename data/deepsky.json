@@ -18,7 +18,8 @@
       "size": "",
       "discovered": "Known to many cultures throughout human history"
     },
-    "introZh": "斯皮策与哈勃联合拍摄的猎户座大星云，距地球约 1,500 光年。新生恒星正在雕刻周围的气体与尘埃。"
+    "introZh": "斯皮策与哈勃联合拍摄的猎户座大星云，距地球约 1,500 光年。新生恒星正在雕刻周围的气体与尘埃。",
+    "thumb": "assets/photos/thumbs/deepsky/orion-nebula.jpg"
   },
   {
     "id": "pillars-of-creation",
@@ -39,7 +40,8 @@
       "size": "4 to 5 light-years tall",
       "discovered": ""
     },
-    "introZh": "哈勃近红外影像。红外光穿透尘埃，把鹰状星云的「创生之柱」拍成半透明剪影，也露出柱内正在形成的恒星。"
+    "introZh": "哈勃近红外影像。红外光穿透尘埃，把鹰状星云的「创生之柱」拍成半透明剪影，也露出柱内正在形成的恒星。",
+    "thumb": "assets/photos/thumbs/deepsky/pillars-of-creation.jpg"
   },
   {
     "id": "carina-nebula",
@@ -60,7 +62,8 @@
       "size": "",
       "discovered": "1826 by James Dunlop"
     },
-    "introZh": "韦布空间望远镜 NIRCam 拍摄的船底座星云「宇宙悬崖」。这里是一处年轻恒星形成区的边缘，紫外线与星风正在侵蚀气体。"
+    "introZh": "韦布空间望远镜 NIRCam 拍摄的船底座星云「宇宙悬崖」。这里是一处年轻恒星形成区的边缘，紫外线与星风正在侵蚀气体。",
+    "thumb": "assets/photos/thumbs/deepsky/carina-nebula.jpg"
   },
   {
     "id": "crab-nebula",
@@ -81,7 +84,8 @@
       "size": "six light-years wide",
       "discovered": "1731 by John Bevis"
     },
-    "introZh": "哈勃用 24 次曝光合成的蟹状星云，是公元 1054 年超新星爆发留下的遗迹，距地球约 6,500 光年。"
+    "introZh": "哈勃用 24 次曝光合成的蟹状星云，是公元 1054 年超新星爆发留下的遗迹，距地球约 6,500 光年。",
+    "thumb": "assets/photos/thumbs/deepsky/crab-nebula.jpg"
   },
   {
     "id": "helix-nebula",
@@ -102,7 +106,8 @@
       "size": "about half the angular diameter of the full Moon",
       "discovered": ""
     },
-    "introZh": "哈勃与基特峰 0.9 米望远镜影像拼接成的螺旋星云，是距离地球最近的 planetary nebula 之一。"
+    "introZh": "哈勃与基特峰 0.9 米望远镜影像拼接成的螺旋星云，是距离地球最近的 planetary nebula 之一。",
+    "thumb": "assets/photos/thumbs/deepsky/helix-nebula.jpg"
   },
   {
     "id": "andromeda-galaxy",
@@ -123,7 +128,8 @@
       "size": "about six times the apparent diameter of the full Moon",
       "discovered": "Visible since antiquity; no known discoverer"
     },
-    "introZh": "GALEX 紫外望远镜拍摄的仙女座星系。紫外光突出了其中炽热的年轻恒星与正在形成恒星的区域。"
+    "introZh": "GALEX 紫外望远镜拍摄的仙女座星系。紫外光突出了其中炽热的年轻恒星与正在形成恒星的区域。",
+    "thumb": "assets/photos/thumbs/deepsky/andromeda-galaxy.jpg"
   },
   {
     "id": "sombrero-galaxy",
@@ -144,7 +150,8 @@
       "size": "",
       "discovered": "1781 by Pierre Méchain"
     },
-    "introZh": "哈勃拍摄的草帽星系，位于室女座星系团南缘，暗色尘埃带横切过明亮的核球。"
+    "introZh": "哈勃拍摄的草帽星系，位于室女座星系团南缘，暗色尘埃带横切过明亮的核球。",
+    "thumb": "assets/photos/thumbs/deepsky/sombrero-galaxy.jpg"
   },
   {
     "id": "whirlpool-galaxy",
@@ -165,7 +172,8 @@
       "size": "",
       "discovered": "1773 by Charles Messier"
     },
-    "introZh": "多台 NASA 望远镜数据合成的涡状星系，蓝色与红色分别对应不同波段下的恒星与尘埃结构。"
+    "introZh": "多台 NASA 望远镜数据合成的涡状星系，蓝色与红色分别对应不同波段下的恒星与尘埃结构。",
+    "thumb": "assets/photos/thumbs/deepsky/whirlpool-galaxy.jpg"
   },
   {
     "id": "pleiades",
@@ -186,7 +194,8 @@
       "size": "",
       "discovered": "Observed since ancient times; no known discoverer"
     },
-    "introZh": "斯皮策红外望远镜拍摄的昴星团。星光照亮周围尘埃，形成层层包裹的「羽毛状」结构。"
+    "introZh": "斯皮策红外望远镜拍摄的昴星团。星光照亮周围尘埃，形成层层包裹的「羽毛状」结构。",
+    "thumb": "assets/photos/thumbs/deepsky/pleiades.jpg"
   },
   {
     "id": "m87-black-hole",
@@ -208,7 +217,8 @@
       "discovered": "1781 by Charles Messier (host galaxy M87)"
     },
     "introZh": "斯皮策红外影像中的 M87 星系，右侧可见相对论喷流的痕迹。人类首张黑洞阴影照片由事件视界望远镜在 2019 年发布，不在 NASA 图库内；这里展示的是黑洞所在的星系。",
-    "noteZh": "斯皮策红外影像中的 M87 星系，右侧可见相对论喷流的痕迹。人类首张黑洞阴影照片由事件视界望远镜在 2019 年发布，不在 NASA 图库内；这里展示的是黑洞所在的星系。"
+    "noteZh": "斯皮策红外影像中的 M87 星系，右侧可见相对论喷流的痕迹。人类首张黑洞阴影照片由事件视界望远镜在 2019 年发布，不在 NASA 图库内；这里展示的是黑洞所在的星系。",
+    "thumb": "assets/photos/thumbs/deepsky/m87-black-hole.jpg"
   },
   {
     "id": "sagittarius-a",
@@ -230,7 +240,8 @@
       "discovered": ""
     },
     "introZh": "斯皮策红外影像中的银河系中心尘埃带，超大质量黑洞人马座 A* 就位于这一区域。它不是黑洞阴影照片。",
-    "noteZh": "斯皮策红外影像中的银河系中心尘埃带，超大质量黑洞人马座 A* 就位于这一区域。它不是黑洞阴影照片。"
+    "noteZh": "斯皮策红外影像中的银河系中心尘埃带，超大质量黑洞人马座 A* 就位于这一区域。它不是黑洞阴影照片。",
+    "thumb": "assets/photos/thumbs/deepsky/sagittarius-a.jpg"
   },
   {
     "id": "jupiter-great-red-spot",
@@ -251,6 +262,7 @@
       "size": "large enough to swallow nearly three Earths",
       "discovered": "1664 by Robert Hooke"
     },
-    "introZh": "朱诺号 2017 年 7 月第 7 次近木点飞掠时拍摄，经公民科学家处理的增强色影像，距云顶约 13,900 公里。"
+    "introZh": "朱诺号 2017 年 7 月第 7 次近木点飞掠时拍摄，经公民科学家处理的增强色影像，距云顶约 13,900 公里。",
+    "thumb": "assets/photos/thumbs/deepsky/jupiter-great-red-spot.jpg"
   }
 ]

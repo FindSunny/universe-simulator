@@ -40,6 +40,13 @@ let solarGroup, starSphere, sunGlow, asteroidBelt, kuiperBelt, cometTail, cometG
 let selectedOrbit = null;
 let camAnim = null;
 let labelLayer, toastTimer;
+let needsRender = true;
+let modalOpen = false;
+let lightTextCache = "";
+let perfFrames = 0;
+let perfTime = 0;
+let scrollPauseUntil = 0;
+const clockCache = { date: "", sub: "", utc: "" };
 
 const photos = {};
 let deepsky = [];
@@ -261,7 +268,8 @@ function tex(key) {
 function initThree() {
   const canvas = document.getElementById("scene");
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  // 高分屏上限制像素比：1.5 足够清晰，又能明显减轻填充率压力
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -282,6 +290,7 @@ function initThree() {
   controls.enablePan = false;
   controls.minDistance = 0.35;
   controls.maxDistance = 4000;
+  controls.addEventListener("change", () => { needsRender = true; });
 
   raycaster = new THREE.Raycaster();
   pointer = new THREE.Vector2();
@@ -817,7 +826,10 @@ function updateLabels() {
   const v = new THREE.Vector3();
   const camPos = camera.position;
   for (const L of labels) {
-    if (!state.showLabels) { L.el.style.display = "none"; continue; }
+    if (!state.showLabels) {
+      if (L._shown !== false) { L.el.style.display = "none"; L._shown = false; }
+      continue;
+    }
     L.anchor.getWorldPosition(v);
     const dist = v.distanceTo(camPos);
     const p = v.clone().project(camera);
@@ -830,14 +842,19 @@ function updateLabels() {
     } else if (L.b.id === "comet67p") {
       show = show && (state.selected === "comet67p" || dist < 220);
     }
-    if (!show) { L.el.style.display = "none"; continue; }
-    L.el.style.display = "block";
+    if (!show) {
+      if (L._shown !== false) { L.el.style.display = "none"; L._shown = false; }
+      continue;
+    }
+    if (L._shown !== true) { L.el.style.display = "block"; L._shown = true; }
     const px = (p.x * 0.5 + 0.5) * window.innerWidth;
     const py = (-p.y * 0.5 + 0.5) * window.innerHeight;
     const radPx = ((L.b.radiusVis || 0.1) / Math.max(dist, 0.001)) * (window.innerHeight / (2 * Math.tan(camera.fov * DEG / 2)));
     const lift = Math.min(radPx * 0.92 + 12, 360);
-    L.el.style.transform = `translate(-50%,-100%) translate(${px}px, ${py}px) translateY(-${lift}px)`;
-    L.el.classList.toggle("is-active", L.b.id === state.selected);
+    const tf = `translate(-50%,-100%) translate(${px.toFixed(1)}px, ${py.toFixed(1)}px) translateY(-${lift.toFixed(1)}px)`;
+    if (tf !== L._tf) { L.el.style.transform = tf; L._tf = tf; }
+    const active = L.b.id === state.selected;
+    if (active !== L._active) { L.el.classList.toggle("is-active", active); L._active = active; }
   }
 }
 
@@ -942,8 +959,10 @@ function focusBody(id, instant = false) {
     controls.target.copy(target);
     camera.position.copy(toPos);
     controls.update();
+    needsRender = true;
     return;
   }
+  needsRender = true;
   camAnim = {
     t: 0, dur: 0.95,
     fromPos: camera.position.clone(), toPos,
@@ -960,17 +979,22 @@ function updateCamera(dt) {
     controls.target.lerpVectors(camAnim.fromTarget, camAnim.toTarget, e);
     if (k >= 1) camAnim = null;
     controls.update();
-    return;
+    return true;
   }
   if (state.follow && state.selected) {
     const t = bodyWorld(state.selected);
     const delta = t.clone().sub(controls.target);
+    let moved = false;
     if (delta.lengthSq() > 1e-10) {
       controls.target.add(delta);
       camera.position.add(delta);
+      moved = true;
     }
+    const changed = controls.update();
+    return moved || changed;
   }
-  controls.update();
+  // OrbitControls.update() 在相机确实发生变化时返回 true（阻尼、滚轮、拖拽）
+  return controls.update();
 }
 
 /* ------------------------------------------------------------------ *
@@ -1032,12 +1056,14 @@ function statCells(b) {
   const o = b.orbit || {};
   const cells = [];
   const dia = p.radiusKm ? p.radiusKm * 2 : null;
-  cells.push(["直径", dia ? `${fmtInt(dia)} <small>km</small>` : "—"]);
+  cells.push(["直径", dia ? `${dia < 10 ? dia.toFixed(1) : fmtInt(dia)} <small>km</small>` : "—"]);
   cells.push(["质量", p.massKg ? `${fmtSci(p.massKg).replace("× 10^", "×10<sup>")}</sup> <small>kg</small>` : "—"]);
   if (b.isMoon) {
     cells.push(["轨道半长轴", o.aKm ? `${fmtInt(o.aKm)} <small>km</small>` : "—"]);
   } else if (o.aAu) {
     cells.push(["轨道半长轴", `${o.aAu.toFixed(3)} <small>AU</small>`]);
+  } else if (p.obliquityDeg != null) {
+    cells.push(["自转轴倾角", `${p.obliquityDeg} <small>°</small>`]);
   } else {
     cells.push(["系统质量", "1.989 ×10<sup>30</sup> <small>kg</small>"]);
   }
@@ -1051,7 +1077,7 @@ function photoGrid(id) {
   const arr = photos[id] || [];
   if (!arr.length) return "";
   return `<div class="section"><div class="section-title">真实影像</div><div class="photos">${
-    arr.map((p) => `<button class="photo-card" data-photo='${encodeURIComponent(JSON.stringify(p))}'><img src="${p.file}" alt="${p.title || ""}" loading="lazy" /><span>${p.title || "NASA"}</span></button>`).join("")
+    arr.map((p) => `<button class="photo-card" data-photo='${encodeURIComponent(JSON.stringify(p))}'><img src="${p.thumb || p.file}" alt="${p.title || ""}" loading="lazy" decoding="async" /><span>${p.title || "NASA"}</span></button>`).join("")
   }</div></div>`;
 }
 
@@ -1069,15 +1095,17 @@ function renderDossier() {
 
   el.innerHTML = `
     <div class="dossier-hero">
-      ${hero ? `<img src="${hero.file}" alt="${info.en}" />` : `<div class="dossier-hero-empty">◐</div>`}
+      ${hero ? `<img src="${hero.thumb || hero.file}" alt="${info.en}" decoding="async" />` : `<div class="dossier-hero-empty">◐</div>`}
     </div>
     <div class="dossier-head">
       <div class="dossier-kicker">${info.type}${b.parent ? ` · 环绕 ${bodyById.get(b.parent)?.nameZh}` : ""}</div>
       <h1 class="dossier-name">${b.nameZh}</h1>
       <div class="dossier-en">${info.en}</div>
       <p class="dossier-tagline">${info.tagline}</p>
+      <div class="lightbox" id="lightInfo" title="按此刻日地距离与光速计算；三维场景本身不做光行时延迟"><span class="light-dot"></span><span id="lightText"></span></div>
     </div>
     <div class="stat-grid">${statCells(b)}</div>
+    ${id === "sun" ? `<div class="scale-cta-wrap"><button class="scale-cta" id="openScaleLab">打开「尺度实验室」——太阳到底有多大？</button></div>` : ""}
     <div class="section">
       <div class="section-title">概览</div>
       <p class="prose">${info.intro}</p>
@@ -1105,8 +1133,15 @@ function renderDossier() {
       toast(`时钟已拨到 ${chip.dataset.date}`);
       updateSystem();
       focusBody(state.selected, true);
+      needsRender = true;
     });
   });
+
+  const scaleBtn = el.querySelector("#openScaleLab");
+  if (scaleBtn) scaleBtn.addEventListener("click", openScaleLab);
+  el.scrollTop = 0;
+  lightTextCache = "";
+  updateLightInfo();
 }
 
 /* ------------------------------------------------------------------ *
@@ -1115,6 +1150,7 @@ function renderDossier() {
 function openPhotoModal(p, opts = {}) {
   const modal = document.getElementById("modal");
   const body = document.getElementById("modalBody");
+  modalOpen = true;
   const isCnsa = p.agency === "CNSA" || /国家航天局/.test(p.center || "");
   const meta = [
     [isCnsa ? "影像来源" : "NASA ID", p.nasaId || (isCnsa ? "国家航天局" : "—")],
@@ -1148,6 +1184,8 @@ function openPhotoModal(p, opts = {}) {
 
 function closeModal() {
   document.getElementById("modal").classList.add("hidden");
+  modalOpen = false;
+  needsRender = true;
 }
 
 /* ------------------------------------------------------------------ *
@@ -1164,7 +1202,7 @@ function renderDeepsky() {
   grid.innerHTML = deepsky.map((d, i) => `
     <button class="ds-card" data-i="${i}">
       <div class="ds-thumb">
-        <img src="${d.image}" alt="${d.nameZh}" loading="lazy" />
+        <img src="${d.thumb || d.image}" alt="${d.nameZh}" loading="lazy" decoding="async" />
         <span class="ds-type">${d.type}</span>
       </div>
       <div class="ds-info">
@@ -1242,7 +1280,7 @@ function renderMission() {
     <div class="m-section">
       <div class="m-section-head"><h2>官方影像</h2><span>国家航天局 / 新华社</span></div>
       <div class="m-gallery">
-        ${m.images.map((p, i) => `<button class="m-shot" data-i="${i}"><img src="${p.file}" alt="${p.title}" loading="lazy" /><span class="m-shot-caption">${p.title}<small>${p.dateCreated} · ${p.center}</small></span></button>`).join("")}
+        ${m.images.map((p, i) => `<button class="m-shot" data-i="${i}"><img src="${p.thumb || p.file}" alt="${p.title}" loading="lazy" decoding="async" /><span class="m-shot-caption">${p.title}<small>${p.dateCreated} · ${p.center}</small></span></button>`).join("")}
       </div>
     </div>
 
@@ -1278,6 +1316,7 @@ const SOURCES = [
 
 function openSources() {
   const modal = document.getElementById("modal");
+  modalOpen = true;
   document.getElementById("modalBody").innerHTML = `
     <div class="src-block">
       <h2>资料来源与口径</h2>
@@ -1296,12 +1335,277 @@ function openSources() {
 }
 
 /* ------------------------------------------------------------------ *
+ * 尺度实验室：按真实直径等比绘制
+ * ------------------------------------------------------------------ */
+const SCALE_FONT = '"Microsoft YaHei", "PingFang SC", sans-serif';
+const SCALE_MONO = '"Bahnschrift", "Consolas", monospace';
+
+function fmtDiameter(km) {
+  if (km < 10) return km.toFixed(1);
+  return fmtInt(km);
+}
+
+function shadeHex(hex, f) {
+  const n = parseInt(String(hex).replace("#", ""), 16);
+  const r = Math.min(255, Math.round(((n >> 16) & 255) * f));
+  const g = Math.min(255, Math.round(((n >> 8) & 255) * f));
+  const b = Math.min(255, Math.round((n & 255) * f));
+  return `rgb(${r},${g},${b})`;
+}
+
+function openScaleLab() {
+  modalOpen = true;
+  const modal = document.getElementById("modal");
+  document.getElementById("modalBody").innerHTML = `
+    <div class="scale-wrap">
+      <div class="scale-head">
+        <h2>尺度实验室</h2>
+        <p>球体按 NASA 公布的平均半径等比绘制。第一张图里行星彼此同比例；第二张图里太阳和行星同比例，你会看到地球有多小。</p>
+      </div>
+      <div class="scale-tabs">
+        <button class="scale-tab is-on" data-tab="planets">行星之间</button>
+        <button class="scale-tab" data-tab="sun">太阳有多大</button>
+      </div>
+      <div class="scale-canvas-wrap"><canvas id="scaleCanvas"></canvas></div>
+      <div class="scale-note" id="scaleNote"></div>
+    </div>
+  `;
+  modal.classList.remove("hidden");
+  const body = document.getElementById("modalBody");
+  body.querySelectorAll(".scale-tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      body.querySelectorAll(".scale-tab").forEach((b) => b.classList.toggle("is-on", b === btn));
+      drawScaleLab(btn.dataset.tab);
+    });
+  });
+  drawScaleLab("planets");
+}
+
+function drawScaleLab(tab) {
+  const canvas = document.getElementById("scaleCanvas");
+  if (!canvas) return;
+  const wrap = canvas.parentElement;
+  const cssW = Math.max(300, Math.floor(wrap.clientWidth));
+  const ctx = canvas.getContext("2d");
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  const diaPx = (id, kmPerPx) => {
+    const b = bodyById.get(id);
+    return (b.physical.radiusKm * 2) / kmPerPx;
+  };
+  const labelWidth = (id) => {
+    const b = bodyById.get(id);
+    const km = b.physical.radiusKm * 2;
+    ctx.font = `11px ${SCALE_FONT}`;
+    const w1 = ctx.measureText(b.nameZh).width;
+    ctx.font = `10px ${SCALE_MONO}`;
+    const w2 = ctx.measureText(`${fmtDiameter(km)} km`).width;
+    return Math.max(w1, w2, 30);
+  };
+  const rowWidth = (ids, kmPerPx, gap) => {
+    let w = 0;
+    ids.forEach((id, i) => {
+      w += Math.max(diaPx(id, kmPerPx), labelWidth(id));
+      if (i < ids.length - 1) w += gap;
+    });
+    return w;
+  };
+  const drawBody = (id, cx, bottom, dPx) => {
+    const b = bodyById.get(id);
+    const color = INFO[id]?.color || "#9fb2c8";
+    let r = dPx / 2;
+    const cy = bottom - r;
+    if (dPx >= 2.6) {
+      const g = ctx.createRadialGradient(cx - r * 0.35, cy - r * 0.35, r * 0.08, cx, cy, r);
+      g.addColorStop(0, shadeHex(color, 1.38));
+      g.addColorStop(0.62, color);
+      g.addColorStop(1, shadeHex(color, 0.5));
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      r = 1.4;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(cx, bottom - r, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#dbe7f5";
+    ctx.font = `11px ${SCALE_FONT}`;
+    ctx.fillText(b.nameZh, cx, bottom + 16);
+    ctx.fillStyle = "#7f93ab";
+    ctx.font = `10px ${SCALE_MONO}`;
+    ctx.fillText(`${fmtDiameter(b.physical.radiusKm * 2)} km`, cx, bottom + 30);
+  };
+  const drawRow = (ids, kmPerPx, bottom, areaX, areaW, gap) => {
+    const natural = rowWidth(ids, kmPerPx, gap);
+    const k = natural > areaW ? areaW / natural : 1;
+    const g = gap * k;
+    const slots = ids.map((id) => Math.max(diaPx(id, kmPerPx), labelWidth(id)) * k);
+    const total = slots.reduce((a, b) => a + b, 0) + g * (ids.length - 1);
+    let x = areaX + (areaW - total) / 2;
+    ids.forEach((id, i) => {
+      drawBody(id, x + slots[i] / 2, bottom, diaPx(id, kmPerPx));
+      x += slots[i] + g;
+    });
+  };
+
+  let cssH = 540;
+  let note = "";
+
+  if (tab === "sun") {
+    const sunD = 1391400; // km
+    const wide = cssW >= 760;
+    let sunPx = wide ? Math.min(520, cssW * 0.5) : Math.min(300, cssW * 0.62);
+    let kmPerPx = sunD / sunPx;
+    const giants = ["jupiter", "saturn", "uranus", "neptune"];
+    const rocky = ["earth", "venus", "mars", "mercury", "moon", "pluto"];
+    const gap = 14;
+    let sunX, sunCy, row1Bottom, row2Bottom, areaX, areaW;
+
+    if (wide) {
+      for (let k = 0; k < 4; k++) {
+        const avail = cssW - (24 + sunPx + 46) - 24;
+        const need = Math.max(rowWidth(giants, kmPerPx, gap), rowWidth(rocky, kmPerPx, gap));
+        if (need <= avail) break;
+        sunPx *= avail / need;
+        kmPerPx = sunD / sunPx;
+      }
+      sunX = 24 + sunPx / 2;
+      sunCy = 24 + sunPx / 2;
+      areaX = 24 + sunPx + 46;
+      areaW = cssW - areaX - 24;
+      row1Bottom = 24 + Math.max(96, diaPx("jupiter", kmPerPx));
+      row2Bottom = row1Bottom + 78 + Math.max(30, diaPx("earth", kmPerPx));
+      cssH = Math.round(Math.max(24 + sunPx + 52, row2Bottom + 56) + 18);
+    } else {
+      sunX = cssW / 2;
+      sunCy = 24 + sunPx / 2;
+      areaX = 18;
+      areaW = cssW - 36;
+      row1Bottom = 24 + sunPx + 82 + Math.max(34, diaPx("jupiter", kmPerPx));
+      row2Bottom = row1Bottom + 76 + Math.max(24, diaPx("earth", kmPerPx));
+      cssH = Math.round(row2Bottom + 48 + 16);
+    }
+
+    canvas.width = Math.round(cssW * dpr);
+    canvas.height = Math.round(cssH * dpr);
+    canvas.style.height = `${cssH}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, cssW, cssH);
+
+    // 太阳
+    const sr = sunPx / 2;
+    const halo = ctx.createRadialGradient(sunX, sunCy, sr * 0.72, sunX, sunCy, sr * 1.32);
+    halo.addColorStop(0, "rgba(255,190,90,.32)");
+    halo.addColorStop(1, "rgba(255,150,50,0)");
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(sunX, sunCy, sr * 1.32, 0, Math.PI * 2);
+    ctx.fill();
+    const sg = ctx.createRadialGradient(sunX - sr * 0.28, sunCy - sr * 0.28, sr * 0.04, sunX, sunCy, sr);
+    sg.addColorStop(0, "#fff7d2");
+    sg.addColorStop(0.55, "#ffd166");
+    sg.addColorStop(1, "#ff8a2a");
+    ctx.fillStyle = sg;
+    ctx.beginPath();
+    ctx.arc(sunX, sunCy, sr, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "rgba(72,32,6,.88)";
+    ctx.textAlign = "center";
+    ctx.font = `600 ${Math.max(14, Math.min(26, sr * 0.17))}px ${SCALE_FONT}`;
+    ctx.fillText("太阳", sunX, sunCy + sr * 0.06);
+    ctx.font = `11px ${SCALE_FONT}`;
+    ctx.fillText("直径 1,391,400 km", sunX, sunCy + sr * 0.06 + 20);
+
+    drawRow(giants, kmPerPx, row1Bottom, areaX, areaW, gap);
+    drawRow(rocky, kmPerPx, row2Bottom, areaX, areaW, gap);
+
+    const earthPx = diaPx("earth", kmPerPx);
+    note = `同一比例尺：<b>1 像素 ≈ ${fmtInt(kmPerPx)} km</b>。太阳直径约为地球的 <b>109 倍</b>；在这张图里地球只有 <b>${earthPx.toFixed(1)} 像素</b>宽，木星约 ${diaPx("jupiter", kmPerPx).toFixed(0)} 像素。只画了主要行星，水星与冥王星已经接近一个点。`;
+  } else {
+    const row1 = ["jupiter", "saturn", "uranus", "neptune"];
+    const row2 = ["earth", "venus", "mars", "mercury", "moon", "pluto", "ceres", "comet67p"];
+    const gap = 16;
+    let kmPerPx = 450;
+    const avail = cssW - 48;
+    const natural = rowWidth(row1, kmPerPx, gap);
+    if (natural > avail) kmPerPx *= natural / avail;
+
+    // 小屏幕放不下一行时，把第二组自动折成多行，避免标签互相压住
+    const lines = [];
+    let cur = [];
+    for (const id of row2) {
+      const test = [...cur, id];
+      if (cur.length && rowWidth(test, kmPerPx, gap) > avail) {
+        lines.push(cur);
+        cur = [id];
+      } else {
+        cur = test;
+      }
+    }
+    if (cur.length) lines.push(cur);
+
+    const maxD1 = Math.max(...row1.map((id) => diaPx(id, kmPerPx)));
+    const row1Bottom = 28 + maxD1;
+    const lineLayouts = [];
+    let lastBottom = row1Bottom;
+    for (const line of lines) {
+      const maxD = Math.max(...line.map((id) => diaPx(id, kmPerPx)));
+      const bottom = lastBottom + 50 + maxD;
+      lineLayouts.push({ line, bottom });
+      lastBottom = bottom;
+    }
+    const barY = lastBottom + 58;
+    cssH = Math.round(barY + 34);
+
+    canvas.width = Math.round(cssW * dpr);
+    canvas.height = Math.round(cssH * dpr);
+    canvas.style.height = `${cssH}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, cssW, cssH);
+
+    drawRow(row1, kmPerPx, row1Bottom, 24, cssW - 48, gap);
+    for (const L of lineLayouts) drawRow(L.line, kmPerPx, L.bottom, 24, cssW - 48, gap);
+
+    // 比例尺
+    let barKm = 100000;
+    while (barKm / kmPerPx > cssW * 0.42 && barKm > 100) barKm /= 10;
+    const barPx = barKm / kmPerPx;
+    const bx = 28;
+    ctx.strokeStyle = "rgba(220,235,250,.75)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(bx, barY); ctx.lineTo(bx + barPx, barY);
+    ctx.moveTo(bx, barY - 5); ctx.lineTo(bx, barY + 5);
+    ctx.moveTo(bx + barPx, barY - 5); ctx.lineTo(bx + barPx, barY + 5);
+    ctx.stroke();
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#b9c8da";
+    ctx.font = `11px ${SCALE_MONO}`;
+    ctx.fillText(`${barKm.toLocaleString("en-US")} km`, bx + barPx / 2, barY - 10);
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#7f93ab";
+    ctx.font = `11px ${SCALE_FONT}`;
+    ctx.fillText(`1 像素 ≈ ${fmtInt(kmPerPx)} km`, cssW - 28, barY + 4);
+
+    note = `同比例尺：<b>1 像素 ≈ ${fmtInt(kmPerPx)} km</b>。太阳没有画进来：它的直径是木星的约 10 倍、地球的约 109 倍——切到「太阳有多大」看下一张。`;
+  }
+
+  const noteEl = document.getElementById("scaleNote");
+  if (noteEl) noteEl.innerHTML = note;
+}
+
+/* ------------------------------------------------------------------ *
  * 交互
  * ------------------------------------------------------------------ */
 function selectBody(id, opts = {}) {
   if (!bodyById.has(id)) return;
   state.selected = id;
   state.follow = true;
+  needsRender = true;
   document.querySelectorAll(".body-row").forEach((r) => r.classList.toggle("is-active", r.dataset.id === id));
   updateOrbitHighlight();
   renderDossier();
@@ -1327,6 +1631,7 @@ function switchView(view) {
   if (view === "sources") openSources();
   if (view === "deepsky") renderDeepsky();
   if (view === "mission") renderMission();
+  needsRender = true;
 }
 
 function bindUI() {
@@ -1355,6 +1660,7 @@ function bindUI() {
   document.getElementById("btnToday").addEventListener("click", () => {
     state.jd = jdFromDate(new Date());
     toast("时间已回到当前时刻");
+    needsRender = true;
   });
 
   document.getElementById("btnReset").addEventListener("click", () => {
@@ -1391,6 +1697,7 @@ function bindUI() {
         toast(state.trueScale ? "已切换为真实间距：内行星会非常拥挤" : "已切换为压缩间距");
       }
       b.classList.toggle("is-on");
+      needsRender = true;
     });
   });
 
@@ -1400,6 +1707,7 @@ function bindUI() {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeModal();
     if (e.key === " ") {
+      if (modalOpen) return;
       e.preventDefault();
       document.getElementById("btnPlay").click();
     }
@@ -1425,7 +1733,20 @@ function bindUI() {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
+    needsRender = true;
+    const activeTab = document.querySelector(".scale-tab.is-on");
+    if (modalOpen && activeTab) drawScaleLab(activeTab.dataset.tab);
   });
+
+  const scaleLink = document.getElementById("scaleLink");
+  if (scaleLink) scaleLink.addEventListener("click", openScaleLab);
+
+  // 滚动侧栏/档案时短暂让出 GPU，滚动停止后由主循环自动恢复
+  const markScrolling = () => { scrollPauseUntil = performance.now() + 180; };
+  for (const id of ["browserList", "dossierScroll"]) {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("scroll", markScrolling, { passive: true });
+  }
 }
 
 function toast(msg) {
@@ -1446,10 +1767,92 @@ function updateClock() {
   const day = pad(d.getUTCDate());
   const hh = pad(d.getUTCHours());
   const mm = pad(d.getUTCMinutes());
-  const el = document.getElementById("clockDate");
-  el.textContent = `${y}-${m}-${day}`;
-  document.getElementById("clockSub").textContent = `UTC ${hh}:${mm} · JD ${state.jd.toFixed(2)}`;
-  document.getElementById("utcClock").textContent = `J2000 ${(((state.jd - J2000) / 365.25)).toFixed(2)} yr`;
+  const dateStr = `${y}-${m}-${day}`;
+  const subStr = `UTC ${hh}:${mm} · JD ${state.jd.toFixed(2)}`;
+  const utcStr = `J2000 ${(((state.jd - J2000) / 365.25)).toFixed(2)} yr`;
+  // 只在文本真的变化时才写 DOM，避免每帧触发重排
+  if (dateStr !== clockCache.date) {
+    document.getElementById("clockDate").textContent = dateStr;
+    clockCache.date = dateStr;
+  }
+  if (subStr !== clockCache.sub) {
+    document.getElementById("clockSub").textContent = subStr;
+    clockCache.sub = subStr;
+  }
+  if (utcStr !== clockCache.utc) {
+    document.getElementById("utcClock").textContent = utcStr;
+    clockCache.utc = utcStr;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * 光行时：你看到的是它过去的样子
+ * ------------------------------------------------------------------ */
+const LIGHT_SEC_PER_AU = 499.004784;
+
+function distanceFromEarthAU(id, jd) {
+  const earth = bodyById.get("earth");
+  if (!earth?.j2000) return null;
+  const ep = orbitVector(earth.j2000, jd);
+  if (id === "earth") return 0;
+  if (id === "sun") return ep.length();
+  const b = bodyById.get(id);
+  if (!b) return null;
+  if (id === "moon") {
+    const o = b.orbit;
+    const ang = ((jd - J2000) / o.periodDays) * Math.PI * 2 + b.phase;
+    const rKm = o.aKm * (1 - o.e * o.e) / (1 + o.e * Math.cos(ang));
+    return rKm / AU_KM;
+  }
+  const target = b.isMoon ? bodyById.get(b.parent) : b;
+  if (!target?.j2000) return null;
+  return orbitVector(target.j2000, jd).distanceTo(ep);
+}
+
+function fmtDistance(au) {
+  const km = au * AU_KM;
+  if (km < 1e6) return `${(km / 1e4).toFixed(1)} 万公里`;
+  return `${(km / 1e8).toFixed(2)} 亿公里`;
+}
+
+function fmtLightTime(sec) {
+  if (sec <= 0.0005) return "0 秒";
+  if (sec < 1) return `${(sec * 1000).toFixed(0)} 毫秒`;
+  if (sec < 60) return `${sec.toFixed(1)} 秒`;
+  if (sec < 3600) {
+    const m = Math.floor(sec / 60);
+    const s = Math.round(sec % 60);
+    return s ? `${m} 分 ${s} 秒` : `${m} 分`;
+  }
+  if (sec < 86400) {
+    const h = Math.floor(sec / 3600);
+    const m = Math.round((sec % 3600) / 60);
+    return m ? `${h} 小时 ${m} 分` : `${h} 小时`;
+  }
+  const d = Math.floor(sec / 86400);
+  const h = Math.round((sec % 86400) / 3600);
+  return h ? `${d} 天 ${h} 小时` : `${d} 天`;
+}
+
+function updateLightInfo() {
+  const el = document.getElementById("lightText");
+  if (!el) return;
+  const id = state.selected;
+  let msg;
+  if (id === "earth") {
+    msg = "你就在这里 · 光行时 0 秒";
+  } else {
+    const au = distanceFromEarthAU(id, state.jd);
+    if (au == null) return;
+    const t = au * LIGHT_SEC_PER_AU;
+    const distStr = au >= 0.01 ? `${au.toFixed(3)} AU（${fmtDistance(au)}）` : fmtDistance(au);
+    const timeStr = fmtLightTime(t);
+    msg = `此刻距地球 ${distStr} · 光行时 ${timeStr}——你看到的是它 ${timeStr}前的样子`;
+  }
+  if (msg !== lightTextCache) {
+    el.textContent = msg;
+    lightTextCache = msg;
+  }
 }
 
 /* ------------------------------------------------------------------ *
@@ -1508,17 +1911,35 @@ async function load67pModel() {
 let lastT = 0;
 function animate(now) {
   requestAnimationFrame(animate);
-  const dt = Math.min((now - lastT) / 1000 || 0.016, 0.08);
+  const rawDt = (now - lastT) / 1000;
+  const dt = Math.min(rawDt || 0.016, 0.08);
   lastT = now;
 
-  if (state.playing && state.ready) {
-    state.jd += SPEEDS[state.speedIdx] * dt;
+  if (!state.ready || document.hidden) return;
+
+  // 全屏档案页或弹窗打开时，3D 场景被完全遮挡：停止渲染，把 GPU 留给滚动与图片解码
+  if (state.view !== "solar" || modalOpen) {
+    needsRender = true;
+    return;
   }
 
+  // 正在滚动侧栏/档案时短暂让出 GPU；滚动停下后自动恢复
+  if (performance.now() < scrollPauseUntil) {
+    needsRender = true;
+    return;
+  }
+
+  if (state.playing) state.jd += SPEEDS[state.speedIdx] * dt;
+
+  const cameraChanged = updateCamera(dt);
+  // 暂停且没有任何变化时跳过整帧（省电，也避免无意义的 DOM 写入）
+  if (!state.playing && !cameraChanged && !needsRender) return;
+  needsRender = false;
+
   updateSystem();
-  updateCamera(dt);
   updateLabels();
   updateClock();
+  updateLightInfo();
 
   if (sunGlow) {
     const s = 1 + Math.sin(now * 0.0012) * 0.012;
@@ -1526,6 +1947,25 @@ function animate(now) {
   }
 
   renderer.render(scene, camera);
+
+  // 自适应画质：连续 90 帧平均低于约 33 fps 时，逐级下调像素比（最低 1.0）
+  if (rawDt > 0 && rawDt < 0.5) {
+    perfFrames += 1;
+    perfTime += rawDt;
+    if (perfFrames >= 90) {
+      const avg = perfTime / perfFrames;
+      perfFrames = 0;
+      perfTime = 0;
+      const pr = renderer.getPixelRatio();
+      if (avg > 0.03 && pr > 1.01) {
+        renderer.setPixelRatio(Math.max(1, pr - 0.25));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      }
+    }
+  } else {
+    perfFrames = 0;
+    perfTime = 0;
+  }
 }
 
 /* ------------------------------------------------------------------ *
@@ -1580,7 +2020,11 @@ async function boot() {
     }
     setTimeout(() => { document.getElementById("hint").style.opacity = "0"; }, 7000);
 
-    window.__APP = { state, bodyById, camera, controls, scene, selectBody, focusBody };
+    window.__APP = {
+      state, bodyById, camera, controls, scene, selectBody, focusBody, renderer,
+      get needsRender() { return needsRender; },
+      openScaleLab,
+    };
     lastT = performance.now();
     requestAnimationFrame(animate);
 
